@@ -5,10 +5,13 @@ import { Pencil, Plus, Search, Star, Trash2, Upload, X } from "lucide-react";
 import { ART_PRESET_OPTIONS, WorkVisual } from "@/components/ArtPlates";
 import type {
   ArtPreset,
+  CollabStatus,
   DeliveryType,
   GalleryImage,
+  ProudnessLevel,
   Work,
   WorkCategory,
+  WorkStage,
   WorkStatus,
 } from "@/types";
 
@@ -19,6 +22,9 @@ interface FormState {
   category: WorkCategory;
   delivery_type: DeliveryType;
   status: WorkStatus;
+  work_stage: WorkStage;
+  proudness_level: ProudnessLevel;
+  collab_status: CollabStatus;
   featured: boolean;
   sort_order: number;
   creator: string;
@@ -37,6 +43,8 @@ interface FormState {
   tagline_en: string;
   description_id: string;
   description_en: string;
+  highlight_note_id: string;
+  highlight_note_en: string;
   cta_label_id: string;
   cta_label_en: string;
   tags: string;
@@ -48,6 +56,9 @@ const emptyForm = (nextOrder: number): FormState => ({
   category: "education",
   delivery_type: "link",
   status: "published",
+  work_stage: "finished_iterating",
+  proudness_level: "steady",
+  collab_status: "closed",
   featured: false,
   sort_order: nextOrder,
   creator: "Ikhsan & Catherine",
@@ -66,6 +77,8 @@ const emptyForm = (nextOrder: number): FormState => ({
   tagline_en: "",
   description_id: "",
   description_en: "",
+  highlight_note_id: "",
+  highlight_note_en: "",
   cta_label_id: "Buka Web App",
   cta_label_en: "Launch Web App",
   tags: "",
@@ -133,6 +146,9 @@ export function WorksManager({ onToast }: { onToast: (msg: string) => void }) {
       category: w.category,
       delivery_type: w.delivery_type,
       status: w.status,
+      work_stage: w.work_stage || "finished_iterating",
+      proudness_level: w.proudness_level || "steady",
+      collab_status: w.collab_status || "closed",
       featured: w.featured,
       sort_order: w.sort_order,
       creator: w.creator,
@@ -151,6 +167,8 @@ export function WorksManager({ onToast }: { onToast: (msg: string) => void }) {
       tagline_en: w.tagline_en,
       description_id: w.description_id,
       description_en: w.description_en,
+      highlight_note_id: w.highlight_note_id || "",
+      highlight_note_en: w.highlight_note_en || "",
       cta_label_id: w.cta_label_id,
       cta_label_en: w.cta_label_en,
       tags: w.tags.join(", "),
@@ -517,6 +535,15 @@ export function WorksManager({ onToast }: { onToast: (msg: string) => void }) {
                         className="cms-input"
                       />
                     </Field>
+                    <Field label="Catatan Highlight / Editor's Choice (ID)" className="sm:col-span-2">
+                      <textarea
+                        rows={2}
+                        value={form.highlight_note_id}
+                        onChange={(e) => setForm({ ...form, highlight_note_id: e.target.value })}
+                        className="cms-input"
+                        placeholder="Penjelasan lebih detail kenapa karya ini masuk sorotan..."
+                      />
+                    </Field>
                     <Field label="Teks Tombol CTA (ID)">
                       <input
                         value={form.cta_label_id}
@@ -555,6 +582,15 @@ export function WorksManager({ onToast }: { onToast: (msg: string) => void }) {
                         value={form.description_en}
                         onChange={(e) => setForm({ ...form, description_en: e.target.value })}
                         className="cms-input"
+                      />
+                    </Field>
+                    <Field label="Editor's Choice / Highlight Note (EN)" className="sm:col-span-2">
+                      <textarea
+                        rows={2}
+                        value={form.highlight_note_en}
+                        onChange={(e) => setForm({ ...form, highlight_note_en: e.target.value })}
+                        className="cms-input"
+                        placeholder="Detailed curator note for the Highlight section..."
                       />
                     </Field>
                     <Field label="CTA Button Label (EN)">
@@ -688,6 +724,48 @@ export function WorksManager({ onToast }: { onToast: (msg: string) => void }) {
                     className="cms-input font-mono text-xs"
                     placeholder="8.2 MB"
                   />
+                </Field>
+              </div>
+
+              {/* Work Status, Proudness & Collaboration */}
+              <div className="rule-t pt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <Field label="Work Status">
+                  <select
+                    value={form.work_stage}
+                    onChange={(e) => setForm({ ...form, work_stage: e.target.value as WorkStage })}
+                    className="cms-input"
+                  >
+                    <option value="early_progress">In Early Progress</option>
+                    <option value="finished_iterating">Finished &amp; Iterating</option>
+                    <option value="on_hold">On Hold</option>
+                    <option value="completed">Completed</option>
+                  </select>
+                </Field>
+                <Field label="Proudness Level">
+                  <select
+                    value={form.proudness_level}
+                    onChange={(e) =>
+                      setForm({ ...form, proudness_level: e.target.value as ProudnessLevel })
+                    }
+                    className="cms-input"
+                  >
+                    <option value="very_proud">Very Proud (Sangat Bangga)</option>
+                    <option value="steady">Satisfied (Biasa Saja)</option>
+                    <option value="less_proud">Needs Polish (Kurang Puas)</option>
+                  </select>
+                </Field>
+                <Field label="Open for Collaboration">
+                  <select
+                    value={form.collab_status}
+                    onChange={(e) =>
+                      setForm({ ...form, collab_status: e.target.value as CollabStatus })
+                    }
+                    className="cms-input"
+                  >
+                    <option value="open_dev">Open for Development</option>
+                    <option value="open_event">Open for Events &amp; Activity</option>
+                    <option value="closed">Closed</option>
+                  </select>
                 </Field>
               </div>
 

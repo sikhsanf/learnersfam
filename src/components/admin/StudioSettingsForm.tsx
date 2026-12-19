@@ -64,6 +64,11 @@ export function StudioSettingsForm({ onToast }: { onToast: (msg: string) => void
           <InputBlock label="Domain" value={settings.domain} onChange={(v) => update("domain", v)} />
           <InputBlock label="Contact Email" value={settings.contact_email} onChange={(v) => update("contact_email", v)} />
         </div>
+        <InputBlock
+          label="Family Photo URL"
+          value={settings.family_photo_url || ""}
+          onChange={(v) => update("family_photo_url", v)}
+        />
       </section>
 
       <section className="bg-paper rule-all p-6 space-y-5">

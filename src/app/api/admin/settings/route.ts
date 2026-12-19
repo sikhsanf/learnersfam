@@ -19,6 +19,7 @@ export async function PUT(req: NextRequest) {
   try {
     const body = (await req.json()) as Record<string, unknown>;
     const allowed = [
+      "family_photo_url",
       "studio_instagram_url",
       "studio_github_url",
       "creator_one_instagram_url",

@@ -3,6 +3,9 @@ export type Language = "id" | "en";
 export type WorkCategory = "education" | "tools" | "games";
 export type DeliveryType = "link" | "download";
 export type WorkStatus = "published" | "draft" | "archived";
+export type WorkStage = "early_progress" | "finished_iterating" | "on_hold" | "completed";
+export type ProudnessLevel = "very_proud" | "steady" | "less_proud";
+export type CollabStatus = "open_dev" | "open_event" | "closed";
 
 export type ArtPreset =
   | "iqra"
@@ -31,6 +34,9 @@ export interface Work {
   category: WorkCategory;
   delivery_type: DeliveryType;
   status: WorkStatus;
+  work_stage: WorkStage;
+  proudness_level: ProudnessLevel;
+  collab_status: CollabStatus;
   featured: boolean;
   sort_order: number;
   creator: string;
@@ -49,6 +55,8 @@ export interface Work {
   tagline_en: string;
   description_id: string;
   description_en: string;
+  highlight_note_id: string;
+  highlight_note_en: string;
   cta_label_id: string;
   cta_label_en: string;
   tags: string[];
@@ -63,6 +71,7 @@ export interface SiteSettings {
   studio_name: string;
   domain: string;
   contact_email: string;
+  family_photo_url: string;
   hero_eyebrow_id: string;
   hero_eyebrow_en: string;
   hero_title_id: string;

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, Search, X } from "lucide-react";
 import { AnalyticsTracker, trackClientEvent } from "@/components/AnalyticsTracker";
 import { WorkVisual } from "@/components/ArtPlates";
 import { pickLang, UI_COPY } from "@/lib/i18n";
@@ -570,6 +570,29 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
                       ))}
                     </div>
                   )}
+
+                  {settings.family_photo_url && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setManifestoOpen(true);
+                        trackClientEvent("manifesto_open", { language: lang });
+                      }}
+                      className="group flex items-center gap-3.5 pt-2 text-left cursor-pointer"
+                    >
+                      <div className="w-16 h-11 overflow-hidden bg-[#EFECE5] border border-obsidian/15 shrink-0">
+                        <img
+                          src={settings.family_photo_url}
+                          alt={t.manifesto.familyCaption}
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
+                        />
+                      </div>
+                      <div className="text-xs text-muted group-hover:text-obsidian transition leading-snug">
+                        <span className="block font-medium text-obsidian">{t.manifesto.title}</span>
+                        <span className="line-clamp-1">{t.manifesto.familyCaption}</span>
+                      </div>
+                    </button>
+                  )}
                 </div>
 
                 {/* Auto-rotating Framed Centerpiece Plate */}
@@ -627,6 +650,96 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
                     </article>
                   </div>
                 )}
+              </div>
+            </section>
+          )}
+
+          {/* EDITOR'S CHOICE / HIGHLIGHT SECTION */}
+          {activeCat === "all" && !searchQuery.trim() && activeType === "all" && featuredWorks.length > 0 && (
+            <section className="py-12 rule-b space-y-8">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-plum font-medium">
+                    <Award className="w-3.5 h-3.5 stroke-[1.8]" />
+                    <span>{t.highlight.eyebrow}</span>
+                  </div>
+                  <h2 className="font-serif text-3xl sm:text-4xl tracking-[-0.02em] text-obsidian mt-1">
+                    {t.highlight.title}
+                  </h2>
+                </div>
+                <p className="text-xs sm:text-sm text-muted max-w-md">{t.highlight.subtitle}</p>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {featuredWorks.map((w) => {
+                  const note =
+                    pickLang(lang, w.highlight_note_id, w.highlight_note_en) ||
+                    pickLang(lang, w.description_id, w.description_en);
+                  return (
+                    <article
+                      key={`hl-${w.id}`}
+                      onClick={() => openWorkModal(w)}
+                      className="plate-frame p-4 sm:p-5 cursor-pointer group flex flex-col sm:flex-row gap-5 hover:border-obsidian/35 transition"
+                    >
+                      <div className="sm:w-44 shrink-0 aspect-[4/3] sm:aspect-square overflow-hidden bg-[#EFECE5]">
+                        <WorkVisual
+                          coverImageUrl={w.cover_image_url}
+                          artPreset={w.art_preset}
+                          alt={pickLang(lang, w.title_id, w.title_en)}
+                          uid={`hl-${w.id}`}
+                        />
+                      </div>
+                      <div className="flex-1 flex flex-col justify-between gap-3">
+                        <div className="space-y-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-[0.16em] text-muted">
+                            <span className="inline-flex items-center gap-1.5">
+                              <span
+                                className="w-2 h-2 rounded-full"
+                                style={{ backgroundColor: WING_DOTS[w.category] }}
+                              />
+                              <span className="font-mono">No. {w.catalog_no}</span>
+                              <span>·</span>
+                              <span>{w.platform_label}</span>
+                            </span>
+                            <span className="text-plum font-medium">
+                              {t.labels.proudness[w.proudness_level]}
+                            </span>
+                          </div>
+
+                          <div>
+                            <h3 className="font-serif text-2xl text-obsidian leading-tight group-hover:text-plum transition">
+                              {pickLang(lang, w.title_id, w.title_en)}
+                            </h3>
+                            <p className="font-serif italic text-sm text-muted">
+                              {pickLang(lang, w.subtitle_id, w.subtitle_en)}
+                            </p>
+                          </div>
+
+                          <p className="text-xs sm:text-[13px] text-charcoal leading-relaxed">
+                            {note}
+                          </p>
+                        </div>
+
+                        <div className="pt-2.5 rule-t flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-[0.14em]">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="px-2 py-0.5 bg-paper rule-all text-obsidian">
+                              {t.labels.workStage[w.work_stage]}
+                            </span>
+                            {w.collab_status !== "closed" && (
+                              <span className="px-2 py-0.5 bg-plum/10 text-plum font-medium">
+                                {t.labels.collab[w.collab_status]}
+                              </span>
+                            )}
+                          </div>
+                          <span className="text-obsidian font-medium inline-flex items-center gap-1">
+                            {t.highlight.inspectDetail}
+                            <ArrowRight className="w-3 h-3 stroke-[1.8]" />
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </section>
           )}
@@ -962,6 +1075,18 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
                     {pickLang(lang, selectedWork.description_id, selectedWork.description_en)}
                   </p>
 
+                  {pickLang(lang, selectedWork.highlight_note_id, selectedWork.highlight_note_en) && (
+                    <div className="p-3.5 bg-paper rule-all space-y-1">
+                      <div className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-plum font-medium">
+                        <Award className="w-3 h-3 stroke-[1.8]" />
+                        <span>{t.modal.highlightNote}</span>
+                      </div>
+                      <p className="text-xs text-charcoal leading-relaxed">
+                        {pickLang(lang, selectedWork.highlight_note_id, selectedWork.highlight_note_en)}
+                      </p>
+                    </div>
+                  )}
+
                   <dl className="pt-4 text-xs divide-y divide-obsidian/10 rule-t rule-b">
                     <div className="py-2.5 flex justify-between gap-4">
                       <dt className="uppercase tracking-[0.14em] text-muted">{t.modal.creator}</dt>
@@ -974,6 +1099,24 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
                     <div className="py-2.5 flex justify-between gap-4">
                       <dt className="uppercase tracking-[0.14em] text-muted">{t.modal.edition}</dt>
                       <dd className="font-mono text-obsidian tabular-nums">{selectedWork.version}</dd>
+                    </div>
+                    <div className="py-2.5 flex justify-between gap-4">
+                      <dt className="uppercase tracking-[0.14em] text-muted">{t.modal.workStage}</dt>
+                      <dd className="font-medium text-obsidian">
+                        {t.labels.workStage[selectedWork.work_stage]}
+                      </dd>
+                    </div>
+                    <div className="py-2.5 flex justify-between gap-4">
+                      <dt className="uppercase tracking-[0.14em] text-muted">{t.modal.proudness}</dt>
+                      <dd className="font-medium text-plum">
+                        {t.labels.proudness[selectedWork.proudness_level]}
+                      </dd>
+                    </div>
+                    <div className="py-2.5 flex justify-between gap-4">
+                      <dt className="uppercase tracking-[0.14em] text-muted">{t.modal.collab}</dt>
+                      <dd className="font-medium text-obsidian">
+                        {t.labels.collab[selectedWork.collab_status]}
+                      </dd>
                     </div>
                   </dl>
 
@@ -1057,6 +1200,21 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
                 <X className="w-4 h-4 stroke-[1.8]" />
               </button>
             </div>
+
+            {settings.family_photo_url && (
+              <figure className="space-y-2">
+                <div className="aspect-[16/8] w-full overflow-hidden bg-[#EFECE5] border border-obsidian/15">
+                  <img
+                    src={settings.family_photo_url}
+                    alt={t.manifesto.familyCaption}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <figcaption className="text-[11px] italic font-serif text-muted text-right">
+                  {t.manifesto.familyCaption}
+                </figcaption>
+              </figure>
+            )}
 
             <blockquote className="font-serif text-xl leading-[1.55] text-obsidian">
               <em className="italic">
@@ -1236,6 +1394,16 @@ function GalleryPlateCard({
             <p className="font-serif italic text-sm text-muted mt-0.5">
               {pickLang(lang, work.subtitle_id, work.subtitle_en)}
             </p>
+            <div className="flex flex-wrap items-center gap-1.5 mt-2.5 text-[10px] uppercase tracking-[0.12em]">
+              <span className="px-2 py-0.5 bg-paper rule-all text-charcoal">
+                {UI_COPY[lang].labels.workStage[work.work_stage]}
+              </span>
+              {work.collab_status !== "closed" && (
+                <span className="px-2 py-0.5 bg-plum/10 text-plum font-medium">
+                  {UI_COPY[lang].labels.collab[work.collab_status]}
+                </span>
+              )}
+            </div>
           </div>
           <div className="pt-3 rule-t flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.15em]">
             <span className="text-muted truncate">{work.creator}</span>

@@ -60,6 +60,30 @@ export async function PATCH(
     if (body.status !== undefined && STATUSES.includes(body.status as WorkStatus)) {
       patch.status = body.status as WorkStatus;
     }
+    if (
+      body.work_stage !== undefined &&
+      (["early_progress", "finished_iterating", "on_hold", "completed"] as const).includes(
+        body.work_stage as "early_progress" | "finished_iterating" | "on_hold" | "completed"
+      )
+    ) {
+      patch.work_stage = body.work_stage as WorkInput["work_stage"];
+    }
+    if (
+      body.proudness_level !== undefined &&
+      (["very_proud", "steady", "less_proud"] as const).includes(
+        body.proudness_level as "very_proud" | "steady" | "less_proud"
+      )
+    ) {
+      patch.proudness_level = body.proudness_level as WorkInput["proudness_level"];
+    }
+    if (
+      body.collab_status !== undefined &&
+      (["open_dev", "open_event", "closed"] as const).includes(
+        body.collab_status as "open_dev" | "open_event" | "closed"
+      )
+    ) {
+      patch.collab_status = body.collab_status as WorkInput["collab_status"];
+    }
     if (body.featured !== undefined) patch.featured = Boolean(body.featured);
     if (body.sort_order !== undefined) patch.sort_order = Number(body.sort_order) || 0;
     if (body.creator !== undefined) patch.creator = String(body.creator).trim();
@@ -86,6 +110,8 @@ export async function PATCH(
     if (body.tagline_en !== undefined) patch.tagline_en = String(body.tagline_en).trim();
     if (body.description_id !== undefined) patch.description_id = String(body.description_id).trim();
     if (body.description_en !== undefined) patch.description_en = String(body.description_en).trim();
+    if (body.highlight_note_id !== undefined) patch.highlight_note_id = String(body.highlight_note_id).trim();
+    if (body.highlight_note_en !== undefined) patch.highlight_note_en = String(body.highlight_note_en).trim();
     if (body.cta_label_id !== undefined) patch.cta_label_id = String(body.cta_label_id).trim();
     if (body.cta_label_en !== undefined) patch.cta_label_en = String(body.cta_label_en).trim();
     if (body.tags !== undefined) {
