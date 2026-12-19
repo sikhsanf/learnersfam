@@ -513,7 +513,7 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
           {activeCat === "all" && !searchQuery.trim() && (
             <section className="py-8 sm:py-12 rule-b">
               <div className="hero-prism p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <div className="lg:col-span-7 space-y-6 relative z-10 reveal">
+                <div className="lg:col-span-6 space-y-6 relative z-10 reveal">
                   <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-muted">
                     <span className="whitespace-nowrap">
                       {pickLang(lang, settings.hero_eyebrow_id, settings.hero_eyebrow_en)}
@@ -570,85 +570,97 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
                       ))}
                     </div>
                   )}
+                </div>
 
-                  {settings.family_photo_url && (
-                    <button
-                      type="button"
+                {/* Large Hero Image: Family Portrait (falls back to Featured Plate) */}
+                {settings.family_photo_url ? (
+                  <div className="lg:col-span-6 relative z-10 reveal" style={{ animationDelay: "120ms" }}>
+                    <article
                       onClick={() => {
                         setManifestoOpen(true);
                         trackClientEvent("manifesto_open", { language: lang });
                       }}
-                      className="group flex items-center gap-3.5 pt-2 text-left cursor-pointer"
-                    >
-                      <div className="w-16 h-11 overflow-hidden bg-[#EFECE5] border border-obsidian/15 shrink-0">
-                        <img
-                          src={settings.family_photo_url}
-                          alt={t.manifesto.familyCaption}
-                          className="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
-                        />
-                      </div>
-                      <div className="text-xs text-muted group-hover:text-obsidian transition leading-snug">
-                        <span className="block font-medium text-obsidian">{t.manifesto.title}</span>
-                        <span className="line-clamp-1">{t.manifesto.familyCaption}</span>
-                      </div>
-                    </button>
-                  )}
-                </div>
-
-                {/* Auto-rotating Framed Centerpiece Plate */}
-                {currentHero && (
-                  <div
-                    className="lg:col-span-5 relative z-10 reveal"
-                    style={{ animationDelay: "120ms" }}
-                    onMouseEnter={() => setHeroPaused(true)}
-                    onMouseLeave={() => setHeroPaused(false)}
-                  >
-                    <article
-                      onClick={() => openWorkModal(currentHero)}
                       className="gallery-piece cursor-pointer"
                     >
-                      <div className="plate-frame p-4 sm:p-5">
-                        <div className="aspect-[4/4.1] w-full overflow-hidden bg-[#EFECE5] relative">
-                          <WorkVisual
-                            key={currentHero.id}
-                            coverImageUrl={currentHero.cover_image_url}
-                            artPreset={currentHero.art_preset}
-                            alt={pickLang(lang, currentHero.title_id, currentHero.title_en)}
-                            uid={`hero-${currentHero.id}`}
+                      <div className="plate-frame p-3.5 sm:p-5">
+                        <div className="aspect-[16/10] w-full overflow-hidden bg-[#EFECE5] relative">
+                          <img
+                            src={settings.family_photo_url}
+                            alt={t.manifesto.familyCaption}
+                            className="w-full h-full object-cover object-center"
                           />
                         </div>
                         <div className="pt-4 flex items-end justify-between gap-3">
                           <div className="min-w-0">
-                            <div className="text-[11px] uppercase tracking-[0.18em] text-muted tabular-nums">
-                              No. {currentHero.catalog_no} · {formatBadge(currentHero)}
+                            <div className="text-[11px] uppercase tracking-[0.18em] text-muted">
+                              {settings.studio_name} · {t.manifesto.title}
                             </div>
-                            <h2 className="font-serif text-2xl text-obsidian mt-0.5 truncate leading-tight">
-                              {pickLang(lang, currentHero.title_id, currentHero.title_en)}
-                            </h2>
+                            <p className="font-serif italic text-base sm:text-lg text-obsidian mt-0.5 leading-snug">
+                              {t.manifesto.familyCaption}
+                            </p>
                           </div>
-                          {featuredWorks.length > 1 && (
-                            <div className="flex items-center gap-1.5 pb-1.5 shrink-0">
-                              {featuredWorks.map((fw, idx) => (
-                                <button
-                                  key={fw.id}
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setHeroIdx(idx);
-                                  }}
-                                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                                    idx === heroIdx % featuredWorks.length
-                                      ? "w-5 bg-obsidian"
-                                      : "w-1.5 bg-obsidian/25 hover:bg-obsidian/50"
-                                  }`}
-                                  aria-label={`Highlight ${idx + 1}`}
-                                />
-                              ))}
-                            </div>
-                          )}
+                          <span className="text-[11px] uppercase tracking-[0.16em] text-obsidian shrink-0 whitespace-nowrap">
+                            {t.nav.manifesto} →
+                          </span>
                         </div>
                       </div>
                     </article>
                   </div>
+                ) : (
+                  currentHero && (
+                    <div
+                      className="lg:col-span-6 relative z-10 reveal"
+                      style={{ animationDelay: "120ms" }}
+                      onMouseEnter={() => setHeroPaused(true)}
+                      onMouseLeave={() => setHeroPaused(false)}
+                    >
+                      <article
+                        onClick={() => openWorkModal(currentHero)}
+                        className="gallery-piece cursor-pointer"
+                      >
+                        <div className="plate-frame p-4 sm:p-5">
+                          <div className="aspect-[4/4.1] w-full overflow-hidden bg-[#EFECE5] relative">
+                            <WorkVisual
+                              key={currentHero.id}
+                              coverImageUrl={currentHero.cover_image_url}
+                              artPreset={currentHero.art_preset}
+                              alt={pickLang(lang, currentHero.title_id, currentHero.title_en)}
+                              uid={`hero-${currentHero.id}`}
+                            />
+                          </div>
+                          <div className="pt-4 flex items-end justify-between gap-3">
+                            <div className="min-w-0">
+                              <div className="text-[11px] uppercase tracking-[0.18em] text-muted tabular-nums">
+                                No. {currentHero.catalog_no} · {formatBadge(currentHero)}
+                              </div>
+                              <h2 className="font-serif text-2xl text-obsidian mt-0.5 truncate leading-tight">
+                                {pickLang(lang, currentHero.title_id, currentHero.title_en)}
+                              </h2>
+                            </div>
+                            {featuredWorks.length > 1 && (
+                              <div className="flex items-center gap-1.5 pb-1.5 shrink-0">
+                                {featuredWorks.map((fw, idx) => (
+                                  <button
+                                    key={fw.id}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setHeroIdx(idx);
+                                    }}
+                                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                                      idx === heroIdx % featuredWorks.length
+                                        ? "w-5 bg-obsidian"
+                                        : "w-1.5 bg-obsidian/25 hover:bg-obsidian/50"
+                                    }`}
+                                    aria-label={`Highlight ${idx + 1}`}
+                                  />
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                  )
                 )}
               </div>
             </section>
