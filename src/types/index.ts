@@ -79,6 +79,12 @@ export interface SiteSettings {
   creator_two_name: string;
   creator_two_bio_id: string;
   creator_two_bio_en: string;
+  studio_instagram_url: string;
+  studio_github_url: string;
+  creator_one_instagram_url: string;
+  creator_one_linkedin_url: string;
+  creator_two_instagram_url: string;
+  creator_two_linkedin_url: string;
   updated_at: string;
 }
 

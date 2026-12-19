@@ -96,6 +96,44 @@ export function StudioSettingsForm({ onToast }: { onToast: (msg: string) => void
         </div>
       </section>
 
+      <section className="bg-paper rule-all p-6 space-y-5">
+        <h3 className="text-[11px] uppercase tracking-[0.2em] text-muted">
+          Social Media &amp; Profiles
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <InputBlock
+            label="Studio Instagram URL"
+            value={settings.studio_instagram_url || ""}
+            onChange={(v) => update("studio_instagram_url", v)}
+          />
+          <InputBlock
+            label="Studio GitHub URL"
+            value={settings.studio_github_url || ""}
+            onChange={(v) => update("studio_github_url", v)}
+          />
+          <InputBlock
+            label="Creator 1 Instagram URL"
+            value={settings.creator_one_instagram_url || ""}
+            onChange={(v) => update("creator_one_instagram_url", v)}
+          />
+          <InputBlock
+            label="Creator 1 LinkedIn URL"
+            value={settings.creator_one_linkedin_url || ""}
+            onChange={(v) => update("creator_one_linkedin_url", v)}
+          />
+          <InputBlock
+            label="Creator 2 Instagram URL"
+            value={settings.creator_two_instagram_url || ""}
+            onChange={(v) => update("creator_two_instagram_url", v)}
+          />
+          <InputBlock
+            label="Creator 2 LinkedIn URL"
+            value={settings.creator_two_linkedin_url || ""}
+            onChange={(v) => update("creator_two_linkedin_url", v)}
+          />
+        </div>
+      </section>
+
       <div className="flex justify-end">
         <button
           type="submit"

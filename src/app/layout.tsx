@@ -27,7 +27,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "LearnersFam — Digital Archive & Gallery",
   description:
-    "A curated digital gallery of educational apps, calm everyday tools, and casual family games crafted by San & Wife at learnersfam.my.id.",
+    "A curated digital gallery of educational apps, calm everyday tools, and casual family games by Ikhsan & Catherine—including the published STEM book STEM untuk PAUD & TK and browser games—at learnersfam.my.id.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://learnersfam.my.id"),
   openGraph: {
     title: "LearnersFam — Digital Archive & Gallery",

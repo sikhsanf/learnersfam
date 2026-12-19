@@ -258,6 +258,26 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
     return w.platform_label || t.modal.webEdition;
   };
 
+  const socialLinks = useMemo(
+    () =>
+      [
+        { label: "IG @learnersfam", url: settings.studio_instagram_url },
+        { label: "IG @ikhsanef", url: settings.creator_one_instagram_url },
+        { label: "LinkedIn · Ikhsan", url: settings.creator_one_linkedin_url },
+        { label: "LinkedIn · Catherine", url: settings.creator_two_linkedin_url },
+        { label: "IG · Catherine", url: settings.creator_two_instagram_url },
+        { label: "GitHub", url: settings.studio_github_url },
+      ].filter((item) => Boolean(item.url && item.url.trim())),
+    [
+      settings.studio_instagram_url,
+      settings.creator_one_instagram_url,
+      settings.creator_one_linkedin_url,
+      settings.creator_two_linkedin_url,
+      settings.creator_two_instagram_url,
+      settings.studio_github_url,
+    ]
+  );
+
   const navItems: { key: NavCategory; label: string }[] = [
     { key: "all", label: t.nav.all },
     { key: "education", label: t.nav.education },
@@ -532,6 +552,24 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
                       </div>
                     </div>
                   </div>
+
+                  {socialLinks.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-[11px] uppercase tracking-[0.14em] text-muted">
+                      <span className="text-obsidian/50">{t.social.connect}</span>
+                      {socialLinks.map((item) => (
+                        <a
+                          key={item.label}
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-0.5 hover:text-obsidian transition"
+                        >
+                          <span>{item.label}</span>
+                          <ArrowUpRight className="w-3 h-3 stroke-[1.7]" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Auto-rotating Framed Centerpiece Plate */}
@@ -749,7 +787,7 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
                             work={w}
                             lang={lang}
                             isSaved={savedSlugs.includes(w.slug)}
-                            isWide={activeCat === "all" && !searchQuery.trim() && idx === 0 && items.length >= 3}
+                            isWide={activeCat === "all" && !searchQuery.trim() && idx === 0 && items.length % 3 === 2}
                             delayMs={idx * 65}
                             formatText={formatBadge(w)}
                             saveLabel={savedSlugs.includes(w.slug) ? t.saved : t.save}
@@ -792,13 +830,25 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
               </div>
               <p>{t.footer.tagline}</p>
             </div>
-            <div className="flex flex-wrap items-center gap-5 text-[11px] uppercase tracking-[0.16em]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.16em]">
               <button
                 onClick={() => handleCopyText(settings.contact_email, t.copiedEmail)}
                 className="hover:text-obsidian transition cursor-pointer"
               >
                 {settings.contact_email}
               </button>
+              {socialLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 hover:text-obsidian transition"
+                >
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="w-3 h-3 stroke-[1.7]" />
+                </a>
+              ))}
               <button
                 onClick={() => setManifestoOpen(true)}
                 className="hover:text-obsidian transition cursor-pointer"
@@ -1022,6 +1072,32 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
                 <p className="text-charcoal leading-relaxed">
                   {pickLang(lang, settings.creator_one_bio_id, settings.creator_one_bio_en)}
                 </p>
+                {(settings.creator_one_instagram_url || settings.creator_one_linkedin_url) && (
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[11px] uppercase tracking-[0.14em] text-muted">
+                    {settings.creator_one_instagram_url && (
+                      <a
+                        href={settings.creator_one_instagram_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-0.5 hover:text-obsidian transition"
+                      >
+                        <span>Instagram</span>
+                        <ArrowUpRight className="w-3 h-3 stroke-[1.7]" />
+                      </a>
+                    )}
+                    {settings.creator_one_linkedin_url && (
+                      <a
+                        href={settings.creator_one_linkedin_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-0.5 hover:text-obsidian transition"
+                      >
+                        <span>LinkedIn</span>
+                        <ArrowUpRight className="w-3 h-3 stroke-[1.7]" />
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
               <div className="space-y-1.5">
                 <div className="text-[11px] uppercase tracking-[0.18em] text-muted">
@@ -1030,17 +1106,71 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
                 <p className="text-charcoal leading-relaxed">
                   {pickLang(lang, settings.creator_two_bio_id, settings.creator_two_bio_en)}
                 </p>
+                {(settings.creator_two_instagram_url || settings.creator_two_linkedin_url) && (
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[11px] uppercase tracking-[0.14em] text-muted">
+                    {settings.creator_two_instagram_url && (
+                      <a
+                        href={settings.creator_two_instagram_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-0.5 hover:text-obsidian transition"
+                      >
+                        <span>Instagram</span>
+                        <ArrowUpRight className="w-3 h-3 stroke-[1.7]" />
+                      </a>
+                    )}
+                    {settings.creator_two_linkedin_url && (
+                      <a
+                        href={settings.creator_two_linkedin_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-0.5 hover:text-obsidian transition"
+                      >
+                        <span>LinkedIn</span>
+                        <ArrowUpRight className="w-3 h-3 stroke-[1.7]" />
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-              <span className="text-muted">{t.manifesto.contactLabel}</span>
-              <button
-                onClick={() => handleCopyText(settings.contact_email, t.copiedEmail)}
-                className="font-serif text-lg text-obsidian border-b border-obsidian/40 hover:opacity-65 transition cursor-pointer"
-              >
-                {settings.contact_email}
-              </button>
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span className="text-muted">{t.manifesto.contactLabel}</span>
+                <button
+                  onClick={() => handleCopyText(settings.contact_email, t.copiedEmail)}
+                  className="font-serif text-lg text-obsidian border-b border-obsidian/40 hover:opacity-65 transition cursor-pointer"
+                >
+                  {settings.contact_email}
+                </button>
+              </div>
+              {(settings.studio_instagram_url || settings.studio_github_url) && (
+                <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-[11px] uppercase tracking-[0.14em] text-muted">
+                  {settings.studio_instagram_url && (
+                    <a
+                      href={settings.studio_instagram_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-0.5 hover:text-obsidian transition"
+                    >
+                      <span>IG @learnersfam</span>
+                      <ArrowUpRight className="w-3 h-3 stroke-[1.7]" />
+                    </a>
+                  )}
+                  {settings.studio_github_url && (
+                    <a
+                      href={settings.studio_github_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-0.5 hover:text-obsidian transition"
+                    >
+                      <span>GitHub</span>
+                      <ArrowUpRight className="w-3 h-3 stroke-[1.7]" />
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>

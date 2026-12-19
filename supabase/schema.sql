@@ -187,121 +187,43 @@ create policy "Public read learnersfam assets"
 insert into public.site_settings (id)
 values ('main')
 on conflict (id) do nothing;
+-- Social profile columns (idempotent for existing databases)
+alter table public.site_settings add column if not exists studio_instagram_url text not null default '';
+alter table public.site_settings add column if not exists studio_github_url text not null default '';
+alter table public.site_settings add column if not exists creator_one_instagram_url text not null default '';
+alter table public.site_settings add column if not exists creator_one_linkedin_url text not null default '';
+alter table public.site_settings add column if not exists creator_two_instagram_url text not null default '';
+alter table public.site_settings add column if not exists creator_two_linkedin_url text not null default '';
 
-insert into public.works (
-  slug, catalog_no, category, delivery_type, status, featured, sort_order,
-  creator, platform_label, version, url, file_size, art_preset,
+update public.site_settings set
+  hero_desc_id = 'Ruang pamer kecil milik Ikhsan & Catherine. Tempat ngumpulin buku STEM, game belajar interaktif, dan eksperimen web—bisa langsung dibuka lewat browser.',
+  hero_desc_en = 'A quiet archive by Ikhsan & Catherine. Home to a published STEM book, interactive learning games, and browser experiments—open and play right in your browser.',
+  creator_one_name = 'Ikhsan Firmansyah (San)',
+  creator_one_bio_id = 'Membangun game edukasi 3D, PWA, dan eksperimen AI kamera di browser. Semua karya open di GitHub @sikhsanf.',
+  creator_one_bio_en = 'Builds 3D educational games, web PWAs, and in-browser camera AI experiments. Everything lives on GitHub @sikhsanf.',
+  creator_two_name = 'Catherine Nur Komara',
+  creator_two_bio_id = 'Certified STEM Educator dan penulis buku "STEM untuk PAUD & TK" (Cikal Aksara). Mengkurasi materi STEM anak usia dini, kurikulum matematika, dan arah kreatif.',
+  creator_two_bio_en = 'Certified STEM Educator and author of "STEM untuk PAUD & TK" (Cikal Aksara). Curates early-childhood STEM, math curriculum, and creative direction.',
+  studio_instagram_url = 'https://www.instagram.com/learnersfam/',
+  studio_github_url = 'https://github.com/sikhsanf',
+  creator_one_instagram_url = 'https://www.instagram.com/ikhsanef/',
+  creator_one_linkedin_url = 'https://www.linkedin.com/in/ikhsan-firmansyah/',
+  creator_two_instagram_url = '',
+  creator_two_linkedin_url = 'https://www.linkedin.com/in/catherine-nur-komara-878a35104/'
+where id = 'main' and creator_one_name = 'San';
+
+insert into public.works (slug, catalog_no, category, delivery_type, status, featured, sort_order,
+  creator, platform_label, version, url, file_size, cover_image_url, art_preset,
   title_id, title_en, subtitle_id, subtitle_en, tagline_id, tagline_en,
-  description_id, description_en, cta_label_id, cta_label_en, tags
-) values
-(
-  'iqra-spark', '01', 'education', 'link', 'published', true, 1,
-  'San & Istri', 'Web App', 'v1.4', 'https://learnersfam.my.id', null, 'iqra',
-  'Iqra Spark', 'Iqra Spark',
-  'Belajar hijaiyah interaktif', 'Interactive hijaiyah study',
-  'Latihan huruf hijaiyah dengan audio jernih dan ritme belajar tenang.',
-  'Calm hijaiyah letter practice paired with clear audio and gentle pacing.',
-  'Ruang belajar membaca huruf hijaiyah yang ramah anak tanpa distraksi visual berlebihan. Dilengkapi pelafalan suara, kuis ringan, dan sistem bintang harian.',
-  'A child-friendly space for practicing Arabic hijaiyah letters without visual noise. Includes clear pronunciation audio, light quizzes, and daily star tracking.',
-  'Buka Web App', 'Launch Web App', array['Education', 'Audio', 'Kids', 'PWA']
-),
-(
-  'math-sprint', '02', 'education', 'link', 'published', false, 2,
-  'San', 'Web App', 'v2.0', 'https://learnersfam.my.id', null, 'math',
-  'Math Sprint 60s', 'Math Sprint 60s',
-  'Latihan ritme berhitung cepat', 'Rhythm of numbers',
-  'Drill berhitung cepat 60 detik dengan level kesulitan adaptif.',
-  'A 60-second mental math drill featuring adaptive difficulty tiers.',
-  'Eksperimen belajar berhitung singkat yang dikemas seperti permainan ritme. Cukup 5 menit sehari untuk melatih tambah, kurang, kali, dan bagi.',
-  'A focused mental arithmetic exercise framed like a brief rhythm session. Five minutes a day to sharpen addition, subtraction, multiplication, and division.',
-  'Mulai Latihan', 'Start Practice', array['Mathematics', 'Offline-ready', 'Kids']
-),
-(
-  'bilingual-flashcards', '03', 'education', 'download', 'published', false, 3,
-  'Istri', 'PDF Pack', 'Ed. 2026', 'https://learnersfam.my.id', '8.2 MB', 'flashcards',
-  'Bilingual Flashcards', 'Bilingual Flashcards',
-  'Edisi cetak A4 siap pakai', 'Printed A4 edition',
-  '120+ kartu kosakata Indonesia–Inggris siap cetak di rumah.',
-  '120+ Indonesian–English vocabulary cards formatted for home printing.',
-  'Koleksi kartu belajar bertipografi lembut bertema hewan, buah, dan aktivitas harian. Presisi ukuran A4 supaya gampang di-print dan dipakai bareng anak.',
-  'A soft-typeset deck of illustrated vocabulary cards covering animals, fruit, and daily routines. Sized accurately for A4 home printing.',
-  'Download PDF', 'Download PDF', array['Printable', 'Bilingual', 'A4 PDF']
-),
-(
-  'tajwid-quick-guide', '04', 'education', 'link', 'published', false, 4,
-  'San & Istri', 'Web App', 'v1.1', 'https://learnersfam.my.id', null, 'tajwid',
-  'Tajwid Quick Guide', 'Tajwid Quick Guide',
-  'Indeks visual hukum tajwid', 'Visual reading index',
-  'Ringkasan aturan tajwid dengan color-coding yang nyaman di mata.',
-  'A visual summary of tajwid rules using calm, readable color coding.',
-  'Referensi cepat hukum bacaan tajwid yang fokus ke keterbacaan. Membantu mengulang kaidah dasar lewat contoh jelas dan kontras warna tenang.',
-  'A quick reference guide prioritizing legibility and calm contrast, helping learners revisit core recitation rules through clear annotated examples.',
-  'Buka Panduan', 'Open Guide', array['Reference', 'Visual Guide']
-),
-(
-  'notakilat', '05', 'tools', 'link', 'published', false, 5,
-  'San', 'Web App', 'v1.2', 'https://learnersfam.my.id', null, 'notakilat',
-  'NotaKilat', 'NotaKilat',
-  'Generator invoice PDF instan', 'Minimal invoice press',
-  'Bikin invoice dan nota PDF rapi langsung dari HP tanpa login.',
-  'Compose clean PDF invoices and receipts straight from mobile with no login.',
-  'Tool ringan buat menyusun invoice rapi dalam hitungan detik. Semua data tersimpan lokal di browser jadi lebih cepat dan aman untuk privasi.',
-  'A lightweight utility for generating crisp invoices in seconds. All records remain local in your browser for speed and privacy.',
-  'Buka NotaKilat', 'Open NotaKilat', array['Utility', 'No-Login', 'PDF']
-),
-(
-  'meal-budget-kit', '06', 'tools', 'download', 'published', false, 6,
-  'Istri', 'XLSX Kit', 'v3.1', 'https://learnersfam.my.id', '1.4 MB', 'meal',
-  'Weekly Meal & Budget Kit', 'Weekly Meal & Budget Kit',
-  'Template menu & belanja keluarga', 'Household spreadsheet',
-  'Template menu keluarga 7 hari dengan rekap belanja otomatis.',
-  'A seven-day family meal planner linked to an automated grocery budget.',
-  'Spreadsheet praktis yang menghubungkan jadwal masakan mingguan langsung ke daftar belanja dan estimasi anggaran pasar.',
-  'A calm household workbook connecting weekly meal schedules directly to grocery checklists and market budget estimates.',
-  'Download XLSX', 'Download XLSX', array['Household', 'Spreadsheet', 'Budget']
-),
-(
-  'qr-studio-lite', '07', 'tools', 'link', 'published', false, 7,
-  'San', 'Web App', 'v1.0', 'https://learnersfam.my.id', null, 'qr',
-  'QR Studio Lite', 'QR Studio Lite',
-  'Generator QR vektor bersih', 'Vector code generator',
-  'Generate QR code WiFi, link, dan vCard dalam format SVG/PNG.',
-  'Create clean WiFi, URL, and vCard QR codes in SVG and PNG formats.',
-  'Utilitas tanpa watermark dan tanpa iklan. Mendukung export vektor SVG tajam buat cetak maupun PNG resolusi tinggi.',
-  'An ad-free, watermark-free generator supporting crisp SVG vectors for print alongside high-resolution PNG downloads.',
-  'Buka QR Studio', 'Open QR Studio', array['Vector', 'SVG/PNG', 'Utility']
-),
-(
-  'tebak-kata-keluarga', '08', 'games', 'link', 'published', true, 8,
-  'San & Istri', 'Web Game', 'v1.5', 'https://learnersfam.my.id', null, 'tebak',
-  'Tebak Kata Keluarga', 'Tebak Kata Keluarga',
-  'Party game ruang tamu', 'Living-room party piece',
-  'Game tebak kata penuh tawa buat dimainkan rame-rame di rumah.',
-  'A lively charades and word-guessing game built for family gatherings.',
-  'Terinspirasi permainan kumpul keluarga—berisi ratusan kata kategori makanan, film, hewan, dan istilah lokal Indonesia.',
-  'Inspired by classic living-room games, packed with hundreds of curated prompts across food, cinema, nature, and local culture.',
-  'Main Sekarang', 'Play Now', array['Party', 'Family', 'Web Game']
-),
-(
-  'block-hopper', '09', 'games', 'download', 'published', false, 9,
-  'San', 'Android APK', 'v0.9 Beta', 'https://learnersfam.my.id', '14.5 MB', 'hopper',
-  'Block Hopper', 'Block Hopper',
-  'Arcade satu jari offline', 'One-touch study in gravity',
-  'Arcade lompat balok minimalis satu jari, ringan & offline.',
-  'A minimalist one-touch jumping arcade designed for quick offline breaks.',
-  'Studi kecil soal fisika lompatan dan irama. Cukup satu sentuhan buat melompat melewati balok warna hangat saat lagi nunggu.',
-  'A compact study in jump rhythm and momentum. A single tap guides you across warm geometric blocks—lightweight and playable offline.',
-  'Download APK', 'Download APK', array['Arcade', 'Android', 'Offline']
-),
-(
-  'memory-flip-animals', '10', 'games', 'link', 'published', true, 10,
-  'Istri', 'Web Game', 'v1.1', 'https://learnersfam.my.id', null, 'memory',
-  'Memory Flip Animals', 'Memory Flip Animals',
-  'Permainan mencocokkan kartu', 'Quiet card matching',
-  'Asah ingatan visual dengan kartu ilustratif dan tiga level.',
-  'Train visual memory through illustrated card pairs across three tiers.',
-  'Permainan santai tanpa tekanan skor berlebihan. Tersedia susunan grid 4×3, 4×4, dan 6×4 yang cocok buat anak sampai orang dewasa.',
-  'A relaxed matching game free of harsh timers, available in 4×3, 4×4, and 6×4 layouts for both children and adults.',
-  'Main Sekarang', 'Play Now', array['Memory', 'Kids', 'Casual']
-)
+  description_id, description_en, cta_label_id, cta_label_en, tags) values
+('stem-untuk-paud-tk', '01', 'education', 'link', 'published', true, 1, 'Catherine Nur Komara', 'Book · Cikal Aksara', '120 hlm · Ed. 2026', 'https://cikalaksara.com/product/stem-untuk-paud-tk/', null, '/images/works/stem-untuk-paud-tk.png', 'flashcards', 'STEM untuk PAUD & TK', 'STEM for Early Childhood', 'Buku terbitan Cikal Aksara', 'Published by Cikal Aksara', '48 topik STEM seru untuk anak usia 4–7 tahun, lengkap dengan video tutorial via QR.', '48 playful STEM topics for ages 4–7, with QR-linked video tutorials.', 'Buku pertama Catherine Nur Komara bersama Cikal Aksara. Berisi 48 topik STEM dengan alur The Why, The Wow, The How, 48 lembar kerja, panduan orang tua, dan video tutorial lewat QR. 120 halaman, ukuran 21×27 cm, ISBN 9786231680624.', 'The first book by Catherine Nur Komara with Cikal Aksara. 48 STEM topics following The Why, The Wow, The How, with 48 worksheets, a parent guide, and QR video tutorials. 120 pages, 21×27 cm, ISBN 9786231680624.', 'Lihat Buku di Cikal Aksara', 'View Book at Cikal Aksara', array['Book', 'STEM', 'Cikal Aksara', 'Ages 4-7', 'Education']),
+('farmath', '02', 'education', 'link', 'published', true, 2, 'Ikhsan & Catherine', 'Web PWA', 'v0.4.0', 'https://sikhsanf.github.io/farmath/', null, 'https://sikhsanf.github.io/farmath/icon-512.png', 'math', 'Farmath', 'Farmath', 'Matematika Singapura ala voxel', 'Singapore math in voxel form', 'Belajar matematika Singapura lewat dunia voxel 3D untuk anak usia 4+.', 'Singapore-curriculum math through a 3D voxel world for ages 4+.', 'Game belajar matematika berbasis kurikulum Singapura dengan visual voxel 3D yang ramah anak. Materi ditinjau oleh Catherine.', 'A math learning game based on the Singapore curriculum with child-friendly 3D voxel visuals. Content reviewed by Catherine.', 'Main Farmath', 'Play Farmath', array['Math', 'Voxel', 'PWA', 'Kids', 'Education']),
+('mathack-on-titan', '03', 'education', 'link', 'published', false, 3, 'Ikhsan & Catherine', 'Web PWA', 'v1.3.3', 'https://sikhsanf.github.io/mathack-on-titan/', null, 'https://sikhsanf.github.io/mathack-on-titan/icon-512.png', 'iqra', 'Mathack on Titan', 'Mathack on Titan', 'Petualangan matematika voxel', 'Voxel math adventure', 'Petualangan matematika Pre-K/K dengan mode co-op orang tua via WebRTC.', 'A Pre-K/K math adventure with WebRTC parent co-op mode.', 'Petualangan 3D voxel yang melatih matematika dasar untuk anak Pre-K/K, dengan mode co-op supaya orang tua bisa ikut bermain bareng.', 'A 3D voxel adventure teaching early math to Pre-K/K kids, with a co-op mode so parents can play along.', 'Main Sekarang', 'Play Now', array['Math', 'Voxel', 'Co-op', 'Kids', 'PWA']),
+('fitquest', '04', 'tools', 'link', 'published', false, 4, 'Ikhsan', 'Web PWA', 'Live', 'https://sikhsanf.github.io/fitquest/', null, 'https://sikhsanf.github.io/fitquest/icon-512.png', 'meal', 'FitQuest', 'FitQuest', 'Olahraga pagi bergamifikasi', 'Gamified morning workout', 'Workout pagi jadi game, dengan AI kamera MediaPipe langsung di browser.', 'Turn your morning workout into a game with in-browser MediaPipe AI.', 'PWA kebugaran harian yang membuat olahraga pagi terasa seperti game, memakai pelacakan gerak MediaPipe lewat kamera.', 'A daily-wellness PWA that gamifies morning workouts using camera-based MediaPipe motion tracking.', 'Buka FitQuest', 'Open FitQuest', array['Fitness', 'MediaPipe', 'AI', 'PWA']),
+('shinobi-cam-poc', '05', 'tools', 'link', 'published', false, 5, 'Ikhsan', 'Web PoC', 'PoC', 'https://sikhsanf.github.io/shinobi-cam-poc/', null, null, 'prism', 'Shinobi-Cam PoC', 'Shinobi-Cam PoC', 'FPS ninja dengan gerakan tubuh', 'Body-controlled ninja FPS', 'Eksperimen FPS ninja yang dikontrol lewat tracking kepala dan tangan.', 'A ninja FPS experiment controlled by head and hand tracking.', 'Proof of concept game FPS ninja yang dikendalikan lewat pelacakan kepala dan tangan memakai kamera, berjalan penuh di browser.', 'A proof-of-concept ninja FPS controlled with camera-based head and hand tracking, running entirely in the browser.', 'Coba PoC', 'Try the PoC', array['Computer Vision', 'AI', 'Experiment', 'Game']),
+('ezventure', '06', 'games', 'link', 'published', true, 6, 'Ikhsan', 'Web Game', 'Live', 'https://sikhsanf.github.io/ezventure/', null, '/images/works/ezventure-wide.png', 'tebak', 'Ezventure', 'Ezventure', 'RPG voxel co-op 3 pemain', '3-player co-op voxel RPG', 'Petualangan RPG voxel 3D untuk dimainkan bertiga.', 'A 3D voxel RPG adventure for up to three players.', 'Game RPG voxel 3D co-op untuk tiga pemain, dibuat untuk seru-seruan bareng keluarga.', 'A 3D voxel co-op RPG for three players, made for family fun.', 'Main Ezventure', 'Play Ezventure', array['RPG', 'Voxel', 'Co-op', '3D']),
+('maimon', '07', 'games', 'link', 'published', true, 7, 'Ikhsan', 'Web Game', 'Edisi Jawa', 'https://sikhsanf.github.io/Maimon/', null, 'https://sikhsanf.github.io/Maimon/icons/icon-512.png', 'aurora', 'Maimon · Edisi Jawa', 'Maimon · Java Edition', 'Diorama edisi Depok', 'Depok edition diorama', 'Game diorama 3D bernuansa lokal Depok, Jawa Barat.', 'A 3D diorama game with a local Depok, West Java flavor.', 'Maimon Edisi Jawa: game diorama 3D yang mengangkat suasana Depok. Matematika bergaya kurikulum Singapura ditinjau oleh Catherine.', 'Maimon Java Edition: a 3D diorama game inspired by Depok, with Singapore-style math reviewed by Catherine.', 'Main Maimon', 'Play Maimon', array['Diorama', '3D', 'Math', 'Game']),
+('gembalap', '08', 'games', 'link', 'published', false, 8, 'Ikhsan', 'Web Game', 'v0.5.0', 'https://sikhsanf.github.io/gembalap/', null, 'https://sikhsanf.github.io/gembalap/icon-512.png', 'hopper', 'Gembalap', 'Gembalap', 'Balap kart ala OutRun', 'OutRun-style kart racer', 'Balapan kart arcade bergaya klasik OutRun.', 'An arcade kart racer in classic OutRun style.', 'Game balap kart kasual bergaya OutRun yang langsung bisa dimainkan di browser.', 'A casual OutRun-style kart racing game playable right in the browser.', 'Main Gembalap', 'Play Gembalap', array['Racing', 'Arcade', 'Retro', 'Game']),
+('chibi-world', '09', 'games', 'link', 'published', false, 9, 'Ikhsan', 'Web Game', 'Lembah Asal', 'https://sikhsanf.github.io/mainrpg/', null, 'https://sikhsanf.github.io/mainrpg/icon-512.png', 'memory', 'Chibi World: Lembah Asal', 'Chibi World: Origin Valley', 'RPG chibi dengan dukungan gamepad', 'Chibi RPG with gamepad support', 'Jelajahi Lembah Asal dalam dunia chibi yang imut.', 'Explore Origin Valley in a cute chibi world.', 'Game RPG bergaya chibi dengan dunia terbuka kecil dan dukungan gamepad.', 'A chibi-style RPG with a small open world and gamepad support.', 'Main Chibi World', 'Play Chibi World', array['RPG', 'Chibi', 'Gamepad', 'Game']),
+('ezhunter', '10', 'games', 'link', 'published', false, 10, 'Ikhsan', 'Web Game', 'Live', 'https://sikhsanf.github.io/ezhunter/', null, 'https://sikhsanf.github.io/ezhunter/icons/icon-512.png', 'qr', 'Ezhunter: Ashen Wilds', 'Ezhunter: Ashen Wilds', 'Survival orang pertama', 'First-person survival', 'Bertahan hidup di Ashen Wilds dari sudut pandang orang pertama.', 'Survive the Ashen Wilds in first person.', 'Game survival sudut pandang orang pertama yang berlatar Ashen Wilds, dimainkan langsung di browser.', 'A first-person survival game set in the Ashen Wilds, playable in the browser.', 'Main Ezhunter', 'Play Ezhunter', array['Survival', 'FPS', '3D', 'Game'])
 on conflict (slug) do nothing;

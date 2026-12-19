@@ -50,7 +50,7 @@ const emptyForm = (nextOrder: number): FormState => ({
   status: "published",
   featured: false,
   sort_order: nextOrder,
-  creator: "San & Istri",
+  creator: "Ikhsan & Catherine",
   platform_label: "Web App",
   version: "v1.0",
   url: "",

@@ -30,24 +30,24 @@ export const UI_COPY = {
       wings: "Kategori Utama",
       wingsValue: "Education · Tools · Game",
       format: "Format",
-      formatValue: "Web & Download",
+      formatValue: "Web PWA & Buku",
     },
     showingOf: (shown: number, total: number) => `${shown} dari ${total} karya`,
     wings: {
       education: {
         roman: "Wing I",
         title: "Education",
-        note: "Ruang belajar interaktif & edisi cetak buat tumbuh bareng di rumah.",
+        note: "Buku edukasi STEM & game belajar interaktif buat tumbuh bareng di rumah.",
       },
       tools: {
         roman: "Wing II",
-        title: "Tools & Utilities",
-        note: "Tools ringan yang bikin kerja, catatan, dan rutinitas harian lebih rapi.",
+        title: "Tools & Lab",
+        note: "Aplikasi kebugaran harian & eksperimen AI kamera langsung di browser.",
       },
       games: {
         roman: "Wing III",
         title: "Play & Games",
-        note: "Game kasual buat seru-seruan dan ngisi waktu bareng keluarga.",
+        note: "Game 3D voxel, diorama & balapan kasual buat main bareng keluarga.",
       },
       saved: {
         roman: "Ruang Personal",
@@ -83,8 +83,9 @@ export const UI_COPY = {
       title: "Tentang LearnersFam",
       contactLabel: "Diskusi & kolaborasi",
     },
+    social: { connect: "Terhubung" },
     footer: {
-      tagline: "Studio digital independen milik San & Istri. Est. 2026.",
+      tagline: "Studio independen milik Ikhsan & Catherine. Est. 2026.",
     },
   },
   en: {
@@ -110,24 +111,24 @@ export const UI_COPY = {
       wings: "Exhibition Wings",
       wingsValue: "Education · Tools · Play",
       format: "Medium",
-      formatValue: "Web & Editions",
+      formatValue: "Web PWAs & Book",
     },
     showingOf: (shown: number, total: number) => `${shown} of ${total} works`,
     wings: {
       education: {
         roman: "Wing I",
         title: "Education",
-        note: "Interactive learning spaces & printable editions crafted to grow together.",
+        note: "Published STEM book & interactive learning games crafted to grow together.",
       },
       tools: {
         roman: "Wing II",
-        title: "Tools & Utilities",
-        note: "Calm, focused utilities designed to simplify everyday workflows.",
+        title: "Tools & Lab",
+        note: "Everyday wellness tools and browser-based computer vision experiments.",
       },
       games: {
         roman: "Wing III",
         title: "Play & Games",
-        note: "Casual, joyful games made for quiet breaks and family evenings.",
+        note: "3D voxel adventures, dioramas & casual games built for family play.",
       },
       saved: {
         roman: "Personal Room",
@@ -163,8 +164,9 @@ export const UI_COPY = {
       title: "About LearnersFam",
       contactLabel: "Correspondence & collaboration",
     },
+    social: { connect: "Connect" },
     footer: {
-      tagline: "Independent digital studio of San & Wife. Est. 2026.",
+      tagline: "Independent studio of Ikhsan & Catherine. Est. 2026.",
     },
   },
 } as const;
