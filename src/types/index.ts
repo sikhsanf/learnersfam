@@ -27,6 +27,13 @@ export interface GalleryImage {
   label_en: string;
 }
 
+export interface ChangelogEntry {
+  version: string;
+  date: string;
+  summary_id: string;
+  summary_en: string;
+}
+
 export interface Work {
   id: string;
   slug: string;
@@ -60,6 +67,8 @@ export interface Work {
   cta_label_id: string;
   cta_label_en: string;
   tags: string[];
+  last_updated_at: string;
+  changelog: ChangelogEntry[];
   created_at: string;
   updated_at: string;
 }

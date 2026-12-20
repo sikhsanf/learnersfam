@@ -114,6 +114,12 @@ export async function PATCH(
     if (body.highlight_note_en !== undefined) patch.highlight_note_en = String(body.highlight_note_en).trim();
     if (body.cta_label_id !== undefined) patch.cta_label_id = String(body.cta_label_id).trim();
     if (body.cta_label_en !== undefined) patch.cta_label_en = String(body.cta_label_en).trim();
+    if (body.last_updated_at !== undefined) patch.last_updated_at = String(body.last_updated_at).trim();
+    if (Array.isArray(body.changelog)) {
+      patch.changelog = (body.changelog as WorkInput["changelog"]).filter(
+        (c) => c && (typeof c.summary_id === "string" || typeof c.summary_en === "string")
+      );
+    }
     if (body.tags !== undefined) {
       patch.tags = Array.isArray(body.tags)
         ? body.tags.map((t) => String(t).trim()).filter(Boolean)

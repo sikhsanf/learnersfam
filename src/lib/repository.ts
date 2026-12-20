@@ -111,6 +111,8 @@ function normalizeWorkRow(row: Record<string, unknown>): Work {
     cta_label_id: String(row.cta_label_id ?? ""),
     cta_label_en: String(row.cta_label_en ?? ""),
     tags: Array.isArray(row.tags) ? row.tags.map(String) : [],
+    last_updated_at: String(row.last_updated_at ?? ""),
+    changelog: Array.isArray(row.changelog) ? (row.changelog as Work["changelog"]) : [],
     created_at: String(row.created_at ?? new Date().toISOString()),
     updated_at: String(row.updated_at ?? new Date().toISOString()),
   };

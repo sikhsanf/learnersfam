@@ -55,6 +55,8 @@ create table if not exists public.works (
   cta_label_id text not null default '',
   cta_label_en text not null default '',
   tags text[] not null default '{}',
+  last_updated_at text not null default '',
+  changelog jsonb not null default '[]'::jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

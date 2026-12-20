@@ -107,6 +107,12 @@ export async function POST(req: NextRequest) {
       ? (body.collab_status as WorkInput["collab_status"])
       : "closed";
 
+    const changelog = Array.isArray(body.changelog)
+      ? (body.changelog as WorkInput["changelog"]).filter(
+          (c) => c && (typeof c.summary_id === "string" || typeof c.summary_en === "string")
+        )
+      : [];
+
     const input: WorkInput = {
       slug,
       catalog_no: String(body.catalog_no || "01").trim() || "01",
@@ -139,6 +145,8 @@ export async function POST(req: NextRequest) {
       cta_label_id: String(body.cta_label_id || "").trim(),
       cta_label_en: String(body.cta_label_en || "").trim(),
       tags,
+      last_updated_at: String(body.last_updated_at || new Date().toISOString().slice(0, 10)).trim(),
+      changelog,
     };
 
     const created = await createWork(input);

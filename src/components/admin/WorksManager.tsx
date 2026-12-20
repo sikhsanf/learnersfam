@@ -5,6 +5,7 @@ import { Pencil, Plus, Search, Star, Trash2, Upload, X } from "lucide-react";
 import { ART_PRESET_OPTIONS, WorkVisual } from "@/components/ArtPlates";
 import type {
   ArtPreset,
+  ChangelogEntry,
   CollabStatus,
   DeliveryType,
   GalleryImage,
@@ -48,6 +49,8 @@ interface FormState {
   cta_label_id: string;
   cta_label_en: string;
   tags: string;
+  last_updated_at: string;
+  changelog: ChangelogEntry[];
 }
 
 const emptyForm = (nextOrder: number): FormState => ({
@@ -82,6 +85,8 @@ const emptyForm = (nextOrder: number): FormState => ({
   cta_label_id: "Buka Web App",
   cta_label_en: "Launch Web App",
   tags: "",
+  last_updated_at: new Date().toISOString().slice(0, 10),
+  changelog: [],
 });
 
 export function WorksManager({ onToast }: { onToast: (msg: string) => void }) {
@@ -172,6 +177,8 @@ export function WorksManager({ onToast }: { onToast: (msg: string) => void }) {
       cta_label_id: w.cta_label_id,
       cta_label_en: w.cta_label_en,
       tags: w.tags.join(", "),
+      last_updated_at: w.last_updated_at || "",
+      changelog: w.changelog || [],
     });
     setModalOpen(true);
   };
@@ -852,14 +859,115 @@ export function WorksManager({ onToast }: { onToast: (msg: string) => void }) {
                   )}
                 </div>
 
-                <Field label="Tags (pisahkan dengan koma)">
-                  <input
-                    value={form.tags}
-                    onChange={(e) => setForm({ ...form, tags: e.target.value })}
-                    className="cms-input"
-                    placeholder="Education, Kids, Audio, PWA"
-                  />
-                </Field>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <Field label="Tags (pisahkan dengan koma)">
+                    <input
+                      value={form.tags}
+                      onChange={(e) => setForm({ ...form, tags: e.target.value })}
+                      className="cms-input"
+                      placeholder="Education, Kids, Audio, PWA"
+                    />
+                  </Field>
+                  <Field label="Last Updated (YYYY-MM-DD)">
+                    <input
+                      type="date"
+                      value={form.last_updated_at}
+                      onChange={(e) => setForm({ ...form, last_updated_at: e.target.value })}
+                      className="cms-input font-mono text-xs"
+                    />
+                  </Field>
+                </div>
+
+                {/* Changelog Entries Editor */}
+                <div className="space-y-3 bg-paper p-4 rule-all">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] uppercase tracking-[0.16em] text-muted">
+                      Changelog ({form.changelog.length})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setForm((prev) => ({
+                          ...prev,
+                          changelog: [
+                            {
+                              version: prev.version || "v1.0",
+                              date: prev.last_updated_at || new Date().toISOString().slice(0, 10),
+                              summary_id: "",
+                              summary_en: "",
+                            },
+                            ...prev.changelog,
+                          ],
+                        }))
+                      }
+                      className="text-[11px] uppercase tracking-[0.14em] text-obsidian underline underline-offset-4 cursor-pointer"
+                    >
+                      + Add Changelog Entry
+                    </button>
+                  </div>
+                  {form.changelog.length > 0 && (
+                    <div className="space-y-3">
+                      {form.changelog.map((entry, idx) => (
+                        <div key={idx} className="bg-white p-3 rule-all space-y-2">
+                          <div className="flex items-center gap-2">
+                            <input
+                              value={entry.version}
+                              onChange={(e) => {
+                                const next = [...form.changelog];
+                                next[idx] = { ...next[idx], version: e.target.value };
+                                setForm({ ...form, changelog: next });
+                              }}
+                              className="cms-input font-mono text-xs w-28"
+                              placeholder="v1.0"
+                            />
+                            <input
+                              type="date"
+                              value={entry.date}
+                              onChange={(e) => {
+                                const next = [...form.changelog];
+                                next[idx] = { ...next[idx], date: e.target.value };
+                                setForm({ ...form, changelog: next });
+                              }}
+                              className="cms-input font-mono text-xs w-40"
+                            />
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setForm((prev) => ({
+                                  ...prev,
+                                  changelog: prev.changelog.filter((_, i) => i !== idx),
+                                }))
+                              }
+                              className="ml-auto text-[11px] uppercase tracking-[0.12em] text-crimson hover:underline cursor-pointer"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                          <input
+                            value={entry.summary_id}
+                            onChange={(e) => {
+                              const next = [...form.changelog];
+                              next[idx] = { ...next[idx], summary_id: e.target.value };
+                              setForm({ ...form, changelog: next });
+                            }}
+                            className="cms-input text-xs"
+                            placeholder="Ringkasan perubahan (ID)..."
+                          />
+                          <input
+                            value={entry.summary_en}
+                            onChange={(e) => {
+                              const next = [...form.changelog];
+                              next[idx] = { ...next[idx], summary_en: e.target.value };
+                              setForm({ ...form, changelog: next });
+                            }}
+                            className="cms-input text-xs"
+                            placeholder="Change summary (EN)..."
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
 
                 <label className="inline-flex items-center gap-2 text-xs text-obsidian cursor-pointer">
                   <input
@@ -868,7 +976,7 @@ export function WorksManager({ onToast }: { onToast: (msg: string) => void }) {
                     onChange={(e) => setForm({ ...form, featured: e.target.checked })}
                     className="accent-obsidian"
                   />
-                  <span>Tampilkan di Hero Featured Showcase</span>
+                  <span>Tampilkan di Highlight (Editor&apos;s Choice)</span>
                 </label>
               </div>
             </div>

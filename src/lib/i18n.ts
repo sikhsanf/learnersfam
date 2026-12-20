@@ -6,6 +6,20 @@ export function pickLang(lang: Language, idVal?: string | null, enVal?: string |
   return (primary && primary.trim()) || (fallback && fallback.trim()) || "";
 }
 
+const MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+export function formatShortDate(dateStr?: string | null, lang: Language = "id"): string {
+  if (!dateStr) return "";
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateStr.trim());
+  if (!m) return dateStr;
+  const year = m[1];
+  const monthIdx = Math.max(0, Math.min(11, parseInt(m[2], 10) - 1));
+  const day = parseInt(m[3], 10);
+  const month = (lang === "id" ? MONTHS_ID : MONTHS_EN)[monthIdx];
+  return lang === "id" ? `${day} ${month} ${year}` : `${month} ${day}, ${year}`;
+}
+
 export const UI_COPY = {
   id: {
     archiveLabel: "Archive",
@@ -79,9 +93,12 @@ export const UI_COPY = {
       workStage: "Status Karya",
       proudness: "Tingkat Kebanggaan",
       collab: "Kolaborasi",
+      lastUpdate: "Pembaruan Terakhir",
+      changelog: "Riwayat Perubahan",
       defaultPlate: "Cover",
       plateLabel: (n: number) => `Preview ${n}`,
     },
+    lastUpdate: "Update",
     highlight: {
       eyebrow: "Editor's Choice",
       title: "Karya Pilihan & Sorotan",
@@ -190,9 +207,12 @@ export const UI_COPY = {
       workStage: "Work Status",
       proudness: "Proudness",
       collab: "Collaboration",
+      lastUpdate: "Last Updated",
+      changelog: "Changelog",
       defaultPlate: "Plate 01",
       plateLabel: (n: number) => `View ${n}`,
     },
+    lastUpdate: "Updated",
     highlight: {
       eyebrow: "Editor's Choice",
       title: "Featured Highlights",

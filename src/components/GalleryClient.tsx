@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Award, Search, X } from "lucide-react";
 import { AnalyticsTracker, trackClientEvent } from "@/components/AnalyticsTracker";
 import { WorkVisual } from "@/components/ArtPlates";
-import { pickLang, UI_COPY } from "@/lib/i18n";
+import { formatShortDate, pickLang, UI_COPY } from "@/lib/i18n";
 import type { Language, SiteSettings, Work, WorkCategory } from "@/types";
 
 type NavCategory = "all" | WorkCategory | "saved";
@@ -742,6 +742,11 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
                                 {t.labels.collab[w.collab_status]}
                               </span>
                             )}
+                            {w.last_updated_at && (
+                              <span className="font-mono text-muted">
+                                {t.lastUpdate}: {formatShortDate(w.last_updated_at, lang)}
+                              </span>
+                            )}
                           </div>
                           <span className="text-obsidian font-medium inline-flex items-center gap-1">
                             {t.highlight.inspectDetail}
@@ -886,8 +891,13 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
                                 {pickLang(lang, w.tagline_id, w.tagline_en)}
                               </p>
                             </div>
-                            <div className="hidden sm:block sm:col-span-2 text-[11px] uppercase tracking-[0.14em] text-muted whitespace-nowrap">
-                              {formatBadge(w)}
+                            <div className="hidden sm:block sm:col-span-2 text-[11px] uppercase tracking-[0.14em] text-muted">
+                              <div className="whitespace-nowrap">{formatBadge(w)}</div>
+                              {w.last_updated_at && (
+                                <div className="font-mono text-[10px] mt-0.5">
+                                  {t.lastUpdate}: {formatShortDate(w.last_updated_at, lang)}
+                                </div>
+                              )}
                             </div>
                             <div className="hidden sm:flex sm:col-span-2 items-center justify-end gap-4 text-[11px] uppercase tracking-[0.15em]">
                               <button
@@ -1130,6 +1140,14 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
                         {t.labels.collab[selectedWork.collab_status]}
                       </dd>
                     </div>
+                    {selectedWork.last_updated_at && (
+                      <div className="py-2.5 flex justify-between gap-4">
+                        <dt className="uppercase tracking-[0.14em] text-muted">{t.modal.lastUpdate}</dt>
+                        <dd className="font-mono text-obsidian tabular-nums">
+                          {formatShortDate(selectedWork.last_updated_at, lang)}
+                        </dd>
+                      </div>
+                    )}
                   </dl>
 
                   {selectedWork.tags.length > 0 && (
@@ -1142,6 +1160,29 @@ export function GalleryClient({ initialWorks, settings }: GalleryClientProps) {
                           {tag}
                         </span>
                       ))}
+                    </div>
+                  )}
+
+                  {selectedWork.changelog && selectedWork.changelog.length > 0 && (
+                    <div className="pt-3 rule-t space-y-2.5">
+                      <div className="text-[10px] uppercase tracking-[0.18em] text-muted">
+                        {t.modal.changelog}
+                      </div>
+                      <ul className="space-y-2.5 max-h-48 overflow-y-auto pr-1">
+                        {selectedWork.changelog.map((entry, idx) => (
+                          <li key={idx} className="text-xs space-y-0.5 pl-3 border-l border-obsidian/20">
+                            <div className="flex items-center gap-2 font-mono text-[11px] text-obsidian">
+                              <span className="font-semibold">{entry.version}</span>
+                              {entry.date && (
+                                <span className="text-muted">· {formatShortDate(entry.date, lang)}</span>
+                              )}
+                            </div>
+                            <p className="text-charcoal leading-relaxed">
+                              {pickLang(lang, entry.summary_id, entry.summary_en)}
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   )}
                 </div>
@@ -1413,6 +1454,11 @@ function GalleryPlateCard({
               {work.collab_status !== "closed" && (
                 <span className="px-2 py-0.5 bg-plum/10 text-plum font-medium">
                   {UI_COPY[lang].labels.collab[work.collab_status]}
+                </span>
+              )}
+              {work.last_updated_at && (
+                <span className="font-mono text-muted ml-auto">
+                  {UI_COPY[lang].lastUpdate}: {formatShortDate(work.last_updated_at, lang)}
                 </span>
               )}
             </div>
