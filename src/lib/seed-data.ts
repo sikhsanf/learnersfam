@@ -201,7 +201,7 @@ export const SEED_WORKS: Work[] = [
     version: "PoC",
     url: "https://sikhsanf.github.io/shinobi-cam-poc/",
     file_size: null,
-    cover_image_url: null,
+    cover_image_url: "/images/works/shinobi-cam-poc.png",
     gallery_images: [],
     art_preset: "prism",
     title_id: "Shinobi-Cam PoC",
